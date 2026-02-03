@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/style.css" />
+
+    <script src="/client.js" defer></script>
+  </head>
+  <body>
+      <table>
+        <tr>
+          <td>
+            <h3>1. Create or update database</h3>
+            <form id="databaseForm">
+              <label for="dbId">Database ID (leave empty to create new)</label>
+              <input type="text" id="dbId" placeholder="Optional - paste existing DB ID" />
+
+              <label for="dbName">Database name</label>
+              <input type="text" id="dbName" />
+
+              <div id="columnsContainer">
+                <h4>Columns</h4>
+                <div class="column-row">
+                  <input type="text" name="columnName" placeholder="Column name" />
+                  <select name="columnType">
+                    <option value="rich_text">Text</option>
+                    <option value="number">Number</option>
+                    <option value="select">Select</option>
+                    <option value="multi_select">Multi-select</option>
+                    <option value="date">Date</option>
+                    <option value="checkbox">Checkbox</option>
+                    <option value="url">URL</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" id="addColumnBtn">+ Add column</button>
+              <br /><br />
+              <input type="submit" />
+            </form>
+          </td>
+          <td id="dbResponse"></td>
+        </tr>
+         <tr>
+          <td>
+            <h3>2. Scrape jobs</h3>
+            <form id="scrapeForm">
+              <label for="jobTitle">Job title</label>
+              <input type="text" id="jobTitle" placeholder="e.g. software engineer" />
+              <input type="submit" />
+            </form>
+          </td>
+          <td id="scrapeResponse"></td>
+        </tr>
+      </table>
+    </main>
+  </body>
+</html>
